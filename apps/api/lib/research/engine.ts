@@ -33,7 +33,7 @@ export async function runResearch(question = DEFAULT_QUESTION, options: Research
     const { tool } = selection;
     if (calls >= limits.toolCalls || iterations >= limits.iterations) break;
     const decision = decideToolExecution(tool, spent, limits.costUsd);
-    if (!decision.allowed) { add("approval", `${tool.name} paused for approval.`, "blocked", decision.reason); continue; }
+    if (!decision.allowed) { iterations++; add("approval", `${tool.name} was not run.`, "blocked", decision.reason); continue; }
     const step = add("tool", `Calling ${tool.name} through ${tool.server} to reach the ${sourceTarget}-source target.`);
     try {
       const records = await invokeForEvidence(tool, selection.arguments, step.id);
